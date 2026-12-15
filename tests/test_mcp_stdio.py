@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import os
 import subprocess
 import sys
 import unittest
@@ -18,7 +19,7 @@ class TestMcpStdioServer(unittest.TestCase):
             capture_output=True,
             text=True,
             env={"PYTHONPATH": str(ROOT / "src")},
-            timeout=30,
+            timeout=60,
             check=True,
         )
         return [json.loads(line) for line in proc.stdout.splitlines() if line.strip()]
@@ -45,6 +46,10 @@ class TestMcpStdioServer(unittest.TestCase):
             ],
         )
 
+    @unittest.skipUnless(
+        os.environ.get("RUN_LIVE_API_TESTS") == "1",
+        "Live upstream registry canary disabled by default (set RUN_LIVE_API_TESTS=1)",
+    )
     def test_live_all_five_official_registries(self) -> None:
         replies = self._run_rpc(
             [

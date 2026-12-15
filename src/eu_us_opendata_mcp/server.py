@@ -12,9 +12,11 @@ from __future__ import annotations
 
 import gzip
 import html
+import http.client
 import json
 import re
 import sys
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -120,12 +122,35 @@ TOOLS_SPEC: list[dict[str, Any]] = [
 ]
 
 
+RETRYABLE_HTTP_STATUSES = frozenset({429, 500, 502, 503, 504})
+
+
+def _is_transient_http_error(err: BaseException) -> bool:
+    if isinstance(err, urllib.error.HTTPError):
+        return err.code in RETRYABLE_HTTP_STATUSES
+    if isinstance(
+        err,
+        (
+            TimeoutError,
+            urllib.error.URLError,
+            ConnectionError,
+            http.client.HTTPException,
+        ),
+    ):
+        return True
+    if isinstance(err, OSError) and "timed out" in str(err).lower():
+        return True
+    return False
+
+
 def _http_json(
     url: str,
     method: str = "GET",
     params: dict[str, Any] | None = None,
     json_body: dict[str, Any] | None = None,
-    timeout: float = 20.0,
+    timeout: float = 15.0,
+    retries: int = 1,
+    backoff: float = 0.5,
 ) -> dict[str, Any]:
     full_url = url
     if params:
@@ -144,12 +169,26 @@ def _http_json(
         body = json.dumps(json_body).encode("utf-8")
         headers["Content-Type"] = "application/json"
 
-    req = urllib.request.Request(full_url, data=body, headers=headers, method=method)
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
-        raw = resp.read()
-        if raw[:2] == b"\x1f\x8b":
-            raw = gzip.decompress(raw)
-        return json.loads(raw.decode("utf-8", errors="replace"))
+    max_attempts = max(1, retries + 1)
+    for attempt in range(max_attempts):
+        req = urllib.request.Request(full_url, data=body, headers=headers, method=method)
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                raw = resp.read()
+                if raw[:2] == b"\x1f\x8b":
+                    raw = gzip.decompress(raw)
+                return json.loads(raw.decode("utf-8", errors="replace"))
+        except Exception as err:
+            if isinstance(err, urllib.error.HTTPError):
+                try:
+                    err.close()
+                except Exception:
+                    pass
+            if attempt + 1 >= max_attempts or not _is_transient_http_error(err):
+                raise
+            if backoff > 0:
+                time.sleep(backoff * (2**attempt))
+    raise RuntimeError("Unreachable HTTP retry loop exit")
 
 
 def _compute_fr_vat(siren: str) -> str | None:
