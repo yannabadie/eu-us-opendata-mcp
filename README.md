@@ -71,6 +71,9 @@ This local MCP server is built for fast interactive agent lookups (up to 25 resu
 - **[ClinicalTrials.gov API v2 — Trials & Contacts](https://apify.com/yannabadie/clinical-trials-api-mcp?fpr=zuvzfw)** (`$5/1k`, 500k+ studies, free count mode, URL/NCT lookup & contacts)
 - **[NPI Registry Scraper — US Doctors & Clinics API](https://apify.com/yannabadie/npi-healthcare-providers-mcp?fpr=zuvzfw)** (`$2.50/1k` all-inclusive, 8M+ U.S. doctors & clinics, phones, fax & authorized officials)
 - **[PubMed & Europe PMC API — Papers, Emails & PDFs](https://apify.com/yannabadie/pubmed-europepmc-api-mcp?fpr=zuvzfw)** (`$2/1k`, 37M+ papers, full abstracts, author emails, ORCIDs, grants, NCT trial links & free PDFs)
+- **[Bulk Email Verifier, SPF/DMARC & Gateway Auditor](https://apify.com/yannabadie/b2b-email-deliverability-gateway-verifier?fpr=zuvzfw)** (`$0.70/1k` emails + domain MX/SPF/DMARC/DKIM/BIMI & anti-spam gateway detection: Mailinblack, Proofpoint, Mimecast, free count mode, no proxies)
+- **[AI Search GEO, llms.txt & Sitemap SEO Auditor](https://apify.com/yannabadie/ai-search-geo-llms-txt-sitemap-auditor?fpr=zuvzfw)** (`$1.20/1k` URLs, `llms.txt`, 11 AI crawlers `robots.txt` matrix, broken links, canonicals & JSON-LD schema, free count mode, no proxies)
+- **[Free n8n / Make / MCP Workflow Kit — Deliverability & GEO Audits](https://github.com/yannabadie/apify-b2b-deliverability-geo-workflows)**
 - **[Free n8n Workflow Templates & Starter CLI (9 Workflows, 9 Actors)](https://github.com/yannabadie/official-opendata-mcp-n8n-templates)**
 
 ---
