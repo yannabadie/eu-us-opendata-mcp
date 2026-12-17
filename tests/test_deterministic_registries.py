@@ -25,8 +25,10 @@ class _FakeHttpResponse:
     def __init__(self, payload: bytes) -> None:
         self._payload = payload
 
-    def read(self) -> bytes:
-        return self._payload
+    def read(self, amt: int | None = None) -> bytes:
+        if amt is None or amt < 0:
+            return self._payload
+        return self._payload[:amt]
 
     def __enter__(self) -> _FakeHttpResponse:
         return self
