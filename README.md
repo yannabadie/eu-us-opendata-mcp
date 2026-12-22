@@ -62,6 +62,12 @@ PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -v
 
 ---
 
+## Need the same for your own API or data?
+
+One read-only MCP tool for a documented public API, a SQLite file, or a CSV file, with tests, a Dockerfile, and setup steps: $95, 2-day delivery. [See the offer on Upwork](https://www.upwork.com/services/product/development-it-a-tested-python-mcp-server-or-ai-agent-backend-2127739104146244339).
+
+---
+
 ## Need Bulk Cloud Exports (1,000–10,000+ Records), Hosted REST APIs, or Daily n8n Alerts?
 
 This local MCP server is built for fast interactive agent lookups (up to 25 results per tool call). For **bulk CSV/Excel/JSON extraction, scheduled daily monitoring, BODACC insolvency KYC screening, BOAMP French tenders, award winner intelligence, and ready-to-import n8n workflows**, use our hosted Pay-Per-Event Apify Actors ([free `$5/mo` Apify credits included](https://apify.com/?fpr=zuvzfw)):
